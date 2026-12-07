@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f6fc;
+  --surface: #ffffff;
+  --surface-2: #f2f4fb;
+  --ink: #0f1733;
+  --muted: #66708a;
+  --line: #e4e8f2;
+}
+
+.dark {
+  --bg: #0a0f1f;
+  --surface: #111831;
+  --surface-2: #18213d;
+  --ink: #e8ecf8;
+  --muted: #8e99b8;
+  --line: #243052;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+@theme {
+  --color-primary: #3b5bfd;
+  --color-accent: #7c3aed;
+  --color-success: #16a34a;
+  --color-danger: #e11d48;
+  --color-warn: #d97706;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(600px 300px at 85% -5%, rgb(124 58 237 / 0.07), transparent 60%),
+    radial-gradient(600px 300px at 0% 0%, rgb(59 91 253 / 0.07), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgb(15_23_51/0.05),0_8px_24px_-12px_rgb(15_23_51/0.15)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-gradient-to-r from-primary to-accent text-white shadow-lg shadow-primary/25 hover:opacity-95; }
+  .btn-ghost { @apply border border-line bg-surface text-ink hover:bg-surface-2; }
+  .btn-success { @apply bg-success text-white shadow-lg shadow-success/25 hover:opacity-95; }
+  .btn-danger { @apply bg-danger text-white shadow-lg shadow-danger/25 hover:opacity-95; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-primary focus:ring-4 focus:ring-primary/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-4 py-3 text-sm text-ink; }
+  .icon-btn { @apply flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:bg-surface-2 hover:text-ink; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+}

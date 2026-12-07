@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Only signed-in teachers/administrators (with a profile in /teachers) may read or write data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isStaff() {
+      return request.auth != null && exists(/databases/$(database)/documents/teachers/$(request.auth.uid));
+    }
+    function isAdmin() {
+      return isStaff() && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.role == 'admin';
+    }
+    match /teachers/{uid} {
+      allow read: if isStaff();
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+    }
+    match /students/{id} {
+      allow read, create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+    match /attendance/{id} {
+      allow read, write: if isStaff();
+    }
+    match /classes/{id} {
+      allow read: if isStaff();
+      allow write: if isStaff();
+    }
+    match /sections/{id} {
+      allow read: if isStaff();
+      allow write: if isStaff();
+    }
+  }
+}
